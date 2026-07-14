@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лучик | Личный сайт</title>
+    
+    <!-- Favicon из иконки -->
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="shortcut icon" href="icon-512.png">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4b5d3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Лучик">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Лучик 🌿</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#notes">Заметки</a></li>
+                <li><a href="#creativity">Творчество</a></li>
+                <li><a href="#resources">Ресурсы</a></li>
+                <li><a href="#socials">Контакты</a></li>
+                <li><a href="mailto:aliemantis@gmail.com" class="nav-btn">Написать мне</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="about" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Привет, я <span>Лучик</span></h1>
+            <p class="hero-subtitle">Творю, вдохновляюсь и сохраняю важные моменты</p>
+            <p class="hero-description">
+                Добро пожаловать в мой личный цифровой сад. Здесь тихо, уютно и есть место для искренних мыслей и моих проектов.
+            </p>
+            <a href="#notes" class="btn-primary">Мои заметки</a>
+        </div>
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+    </section>
+
+    <!-- Заметки -->
+    <section id="notes" class="notes-section">
+        <div class="section-header">
+            <h2 class="section-title">Мои заметки</h2>
+            <p class="section-subtitle">Мысли, идеи и моменты, которые не хочется терять</p>
+        </div>
+        
+        <div class="notes-container">
+            <div class="note-input-area">
+                <textarea id="noteInput" placeholder="О чём ты думаешь сегодня? Напиши здесь..."></textarea>
+                <div class="note-actions">
+                    <button id="saveNoteBtn" class="btn-primary">Сохранить заметку</button>
+                    <div class="backup-buttons">
+                        <button id="exportNotesBtn" class="btn-secondary" title="Скачать заметки в файл"><i class="fa-solid fa-download"></i> Скачать</button>
+                        <button id="importNotesBtn" class="btn-secondary" title="Загрузить заметки из файла"><i class="fa-solid fa-upload"></i> Загрузить</button>
+                        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                    </div>
+                </div>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+        </div>
+    </section>
+
+    <!-- Творчество -->
+    <section id="creativity" class="creativity-section">
+        <div class="section-header">
+            <h2 class="section-title">Моё творчество</h2>
+            <p class="section-subtitle">Проекты, рисунки, тексты и всё, что откликается в сердце</p>
+        </div>
+        
+        <div class="creativity-container">
+            <div class="work-input-wrapper">
+                <div class="input-group">
+                    <i class="fa-solid fa-pen-fancy"></i>
+                    <input type="text" id="workTitle" placeholder="Название работы">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-link"></i>
+                    <input type="url" id="workLink" placeholder="Ссылка на работу (необязательно)">
+                </div>
+                <div class="input-group full-width">
+                    <i class="fa-solid fa-align-left"></i>
+                    <textarea id="workDesc" placeholder="Расскажи о своей работе..."></textarea>
+                </div>
+                <button id="saveWorkBtn" class="btn-primary btn-add-work">
+                    <i class="fa-solid fa-plus"></i> Добавить работу
+                </button>
+            </div>
+            <div id="worksList" class="works-list"></div>
+        </div>
+    </section>
+
+    <!-- Ресурсы -->
+    <section id="resources" class="resources-section">
+        <div class="section-header">
+            <h2 class="section-title">Полезные ресурсы</h2>
+            <p class="section-subtitle">Ссылки, документы и материалы, которые я хочу сохранить</p>
+        </div>
+        
+        <div class="resources-container">
+            <div class="resource-input-wrapper">
+                <div class="input-group">
+                    <i class="fa-solid fa-tag"></i>
+                    <input type="text" id="resourceTitle" placeholder="Название ресурса">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-link"></i>
+                    <input type="url" id="resourceUrl" placeholder="https://...">
+                </div>
+                <div class="input-group full-width">
+                    <i class="fa-solid fa-align-left"></i>
+                    <textarea id="resourceDesc" placeholder="Описание (необязательно)"></textarea>
+                </div>
+                <button id="saveResourceBtn" class="btn-primary btn-add-resource">
+                    <i class="fa-solid fa-plus"></i> Добавить ресурс
+                </button>
+            </div>
+            
+            <div id="resourcesList" class="resources-list"></div>
+        </div>
+    </section>
+
+    <!-- Социальные сети -->
+    <section id="socials" class="socials-section">
+        <div class="section-header">
+            <h2 class="section-title">Давай общаться</h2>
+            <p class="section-subtitle">Найди меня в социальных сетях</p>
+        </div>
+        
+        <div class="social-grid">
+            <a href="https://t.me/nasnauq" target="_blank" class="social-card social-telegram">
+                <div class="social-icon">
+                    <i class="fa-brands fa-telegram"></i>
+                </div>
+                <div class="social-info">
+                    <span class="social-name">Telegram</span>
+                    <span class="social-handle">@nasnauq</span>
+                </div>
+            </a>
+            
+            <a href="https://instagram.com/nasnatblida" target="_blank" class="social-card social-instagram">
+                <div class="social-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="social-info">
+                    <span class="social-name">Instagram</span>
+                    <span class="social-handle">nasnatblida</span>
+                </div>
+            </a>
+            
+            <a href="mailto:aliemantis@gmail.com" class="social-card social-email">
+                <div class="social-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="social-info">
+                    <span class="social-name">Email</span>
+                    <span class="social-handle">aliemantis@gmail.com</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Лучик. Создано с любовью, в гармонии с природой 🌿</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // === ЗАМЕТКИ ===
+            const noteInput = document.getElementById('noteInput');
+            const saveBtn = document.getElementById('saveNoteBtn');
+            const notesList = document.getElementById('notesList');
+
+            function loadNotes() {
+                const notes = JSON.parse(localStorage.getItem('luchik_notes')) || [];
+                notesList.innerHTML = '';
+                
+                if (notes.length === 0) {
+                    notesList.innerHTML = '<p class="empty-message"><i class="fa-regular fa-note-sticky"></i> Пока здесь пусто. Напиши первую мысль!</p>';
+                    return;
+                }
+
+                notes.forEach((note, index) => {
+                    const noteEl = document.createElement('div');
+                    noteEl.className = 'note-card';
+                    noteEl.innerHTML = `
+                        <p class="note-text">${note.text.replace(/\n/g, '<br>')}</p>
+                        <div class="note-footer">
+                            <span class="note-date"><i class="fa-regular fa-clock"></i> ${note.date}</span>
+                            <button class="delete-note" data-index="${index}" title="Удалить">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    notesList.prepend(noteEl);
+                });
+            }
+
+            saveBtn.addEventListener('click', () => {
+                const text = noteInput.value.trim();
+                if (text) {
+                    const notes = JSON.parse(localStorage.getItem('luchik_notes')) || [];
+                    const newNote = {
+                        text: text,
+                        date: new Date().toLocaleDateString('ru-RU', { 
+                            day: 'numeric', month: 'long', year: 'numeric', 
+                            hour: '2-digit', minute: '2-digit' 
+                        })
+                    };
+                    notes.push(newNote);
+                    localStorage.setItem('luchik_notes', JSON.stringify(notes));
+                    noteInput.value = '';
+                    loadNotes();
+                }
+            });
+
+            notesList.addEventListener('click', (e) => {
+                const deleteBtn = e.target.closest('.delete-note');
+                if (deleteBtn) {
+                    const index = deleteBtn.getAttribute('data-index');
+                    const notes = JSON.parse(localStorage.getItem('luchik_notes')) || [];
+                    notes.splice(index, 1);
+                    localStorage.setItem('luchik_notes', JSON.stringify(notes));
+                    loadNotes();
+                }
+            });
+
+            // --- Экспорт и Импорт заметок ---
+            const exportBtn = document.getElementById('exportNotesBtn');
+            const importBtn = document.getElementById('importNotesBtn');
+            const fileInput = document.getElementById('importFileInput');
+
+            exportBtn.addEventListener('click', () => {
+                const notes = localStorage.getItem('luchik_notes') || '[]';
+                const blob = new Blob([notes], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'luchik_notes.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            importBtn.addEventListener('click', () => fileInput.click());
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const notes = JSON.parse(event.target.result);
+                        if (Array.isArray(notes)) {
+                            localStorage.setItem('luchik_notes', JSON.stringify(notes));
+                            loadNotes();
+                            alert('Заметки успешно загружены!');
+                        } else {
+                            alert('Неверный формат файла.');
+                        }
+                    } catch (err) {
+                        alert('Ошибка при чтении файла. Убедись, что это файл .json');
+                    }
+                };
+                reader.readAsText(file);
+                fileInput.value = '';
+            });
+
+            loadNotes();
+
+            // === ТВОРЧЕСТВО ===
+            const workTitle = document.getElementById('workTitle');
+            const workLink = document.getElementById('workLink');
+            const workDesc = document.getElementById('workDesc');
+            const saveWorkBtn = document.getElementById('saveWorkBtn');
+            const worksList = document.getElementById('worksList');
+
+            function loadWorks() {
+                const works = JSON.parse(localStorage.getItem('luchik_works')) || [];
+                worksList.innerHTML = '';
+                
+                if (works.length === 0) {
+                    worksList.innerHTML = '<p class="empty-message"><i class="fa-solid fa-palette"></i> Пока здесь пусто. Добавь свою первую работу!</p>';
+                    return;
+                }
+
+                works.forEach((work, index) => {
+                    const workEl = document.createElement('div');
+                    workEl.className = 'work-card';
+                    
+                    let linkHtml = '';
+                    if (work.link) {
+                        linkHtml = `<a href="${work.link}" target="_blank" class="work-link-btn">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Посмотреть
+                        </a>`;
+                    }
+                    
+                    workEl.innerHTML = `
+                        <div class="work-header">
+                            <h3 class="work-title-text">${work.title}</h3>
+                            <button class="delete-work" data-index="${index}" title="Удалить">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        ${linkHtml}
+                        <p class="work-text">${work.desc.replace(/\n/g, '<br>')}</p>
+                        <div class="work-footer">
+                            <span class="work-date"><i class="fa-regular fa-clock"></i> ${work.date}</span>
+                        </div>
+                    `;
+                    worksList.prepend(workEl);
+                });
+            }
+
+            saveWorkBtn.addEventListener('click', () => {
+                const title = workTitle.value.trim();
+                const link = workLink.value.trim();
+                const desc = workDesc.value.trim();
+                
+                if (title && desc) {
+                    const works = JSON.parse(localStorage.getItem('luchik_works')) || [];
+                    const newWork = {
+                        title: title,
+                        link: link,
+                        desc: desc,
+                        date: new Date().toLocaleDateString('ru-RU', { 
+                            day: 'numeric', month: 'long', year: 'numeric', 
+                            hour: '2-digit', minute: '2-digit' 
+                        })
+                    };
+                    works.push(newWork);
+                    localStorage.setItem('luchik_works', JSON.stringify(works));
+                    workTitle.value = '';
+                    workLink.value = '';
+                    workDesc.value = '';
+                    loadWorks();
+                } else {
+                    alert('Пожалуйста, заполни название и описание работы!');
+                }
+            });
+
+            worksList.addEventListener('click', (e) => {
+                const deleteBtn = e.target.closest('.delete-work');
+                if (deleteBtn) {
+                    const index = deleteBtn.getAttribute('data-index');
+                    const works = JSON.parse(localStorage.getItem('luchik_works')) || [];
+                    works.splice(index, 1);
+                    localStorage.setItem('luchik_works', JSON.stringify(works));
+                    loadWorks();
+                }
+            });
+
+            loadWorks();
+
+            // === РЕСУРСЫ ===
+            const resourceTitle = document.getElementById('resourceTitle');
+            const resourceUrl = document.getElementById('resourceUrl');
+            const resourceDesc = document.getElementById('resourceDesc');
+            const saveResourceBtn = document.getElementById('saveResourceBtn');
+            const resourcesList = document.getElementById('resourcesList');
+
+            function loadResources() {
+                const resources = JSON.parse(localStorage.getItem('luchik_resources')) || [];
+                resourcesList.innerHTML = '';
+                
+                if (resources.length === 0) {
+                    resourcesList.innerHTML = '<p class="empty-message"><i class="fa-regular fa-folder-open"></i> Пока здесь пусто. Добавь первую ссылку!</p>';
+                    return;
+                }
+
+                resources.forEach((resource, index) => {
+                    const resourceEl = document.createElement('div');
+                    resourceEl.className = 'resource-card';
+                    resourceEl.innerHTML = `
+                        <div class="resource-header">
+                            <div class="resource-title-wrapper">
+                                <i class="fa-solid fa-link"></i>
+                                <h3 class="resource-title">${resource.title}</h3>
+                            </div>
+                            <button class="delete-resource" data-index="${index}" title="Удалить">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <a href="${resource.url}" target="_blank" class="resource-link-btn">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Перейти
+                        </a>
+                        ${resource.desc ? `<p class="resource-desc">${resource.desc}</p>` : ''}
+                    `;
+                    resourcesList.prepend(resourceEl);
+                });
+            }
+
+            saveResourceBtn.addEventListener('click', () => {
+                const title = resourceTitle.value.trim();
+                const url = resourceUrl.value.trim();
+                const desc = resourceDesc.value.trim();
+                
+                if (title && url) {
+                    const resources = JSON.parse(localStorage.getItem('luchik_resources')) || [];
+                    resources.push({ title, url, desc });
+                    localStorage.setItem('luchik_resources', JSON.stringify(resources));
+                    resourceTitle.value = '';
+                    resourceUrl.value = '';
+                    resourceDesc.value = '';
+                    loadResources();
+                } else {
+                    alert('Пожалуйста, заполни название и ссылку!');
+                }
+            });
+
+            resourcesList.addEventListener('click', (e) => {
+                const deleteBtn = e.target.closest('.delete-resource');
+                if (deleteBtn) {
+                    const index = deleteBtn.getAttribute('data-index');
+                    const resources = JSON.parse(localStorage.getItem('luchik_resources')) || [];
+                    resources.splice(index, 1);
+                    localStorage.setItem('luchik_resources', JSON.stringify(resources));
+                    loadResources();
+                }
+            });
+
+            loadResources();
+        });
+    </script>
+
+    <!-- Регистрация Service Worker для PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker зарегистрирован:', registration);
+                    })
+                    .catch(error => {
+                        console.log(' Ошибка регистрации Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
